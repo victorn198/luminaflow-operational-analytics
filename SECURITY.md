@@ -1,5 +1,11 @@
-# Security
+# What may be shared
 
-Do not commit credentials, Power BI local caches, `.env` files, PBIX exports, or real customer data. This repository is designed for synthetic public API data only.
+The public deliverable is the versioned Power BI project definition and reviewed screenshots. The approved clients projection consists of `ClientId`, `State` and `Department`. Hiding an imported column is not data minimization. Do not import contact information, a real customer export or credentials into this demonstrator. DummyJSON is a synthetic public source, not a production feed; repository licensing does not grant rights to someone else's data. The [repository license](LICENSE) defines its scope.
 
-If a security issue is found, open a private report with the repository owner instead of publishing sensitive details in a public issue.
+**Before a release:** run `node scripts/check-public-boundary.mjs` and `node --test scripts/test-public-boundary.mjs`. The first checks the **Git index** (the checked-out commit in clean CI, or the staged candidate locally). It checks versioned filenames/modes without reading private export contents, the PBIP → report → local semantic-model binding, native item types, client columns and recognized Power Query source boundaries. It does not certify arbitrary M code, untracked working files, screenshot content, Desktop access settings, service permissions or tenant security. Keep private files out of Git even if ignored, review the staged diff and visually review any new screenshot before sharing it.
+
+Power BI documents the distinction between [byPath and byConnection in the report definition](https://learn.microsoft.com/power-bi/developer/projects/projects-report). This portfolio accepts only its local sibling model; a remote binding is a change of scope.
+
+**Refresh is separate.** Only a deliberate Power BI Desktop refresh accesses the three documented DummyJSON resources. The users endpoint cannot project its nested fields individually: the source may return synthetic address/company objects, but the model retains only state and department from them and does not persist the raw responses. Use anonymous access for this public sample; never enter organizational credentials. Refreshing, signing into a service and publishing are different operations. Static checks neither publish to Fabric nor authorize a workspace, gateway, service principal, sharing change or public embed.
+
+Keep PBIX/PBIT exports, Desktop caches (`.pbi`, `cache.abf`, `localSettings.json`), raw data dumps, local environment files and keys outside Git. Source artifacts use only Node built-ins for these checks; no package install or API credentials are needed. Report concerns privately to the repository owner, without posting payloads or credentials in a public issue.

@@ -389,7 +389,21 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "showFocusModeButton": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showOptionsMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -443,6 +457,19 @@
           }
         }
       ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Largest modeled reorder gaps first. Only category and brand filter catalog stock and all-date demand. Unknown stock or no observed demand gives no proposal. Quantities are for review, not purchase orders.'"
+                }
+              }
+            }
+          }
+        }
+      ],
       "title": [
         {
           "properties": {
@@ -456,7 +483,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Inventory Watch'"
+                  "Value": "'Inventory Watch | Modeled gaps by product'"
                 }
               }
             },

@@ -5,12 +5,44 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     runs-on: windows-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        shell: bash # Stops on the first failed native command, also on Windows runners.
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: 'true'
     steps:
-      - uses: actions/checkout@v6
-      - name: Check report builder syntax
-        run: node --check scripts/build_luminaflow_powerbi.mjs
-      - name: Validate versionable Power BI artifacts
-        run: node scripts/validate_portfolio.mjs
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore locked validation-only dependencies
+        run: |
+          npm ci --prefix scripts/source --ignore-scripts --no-fund --no-audit
+          dotnet restore scripts/tmdl/ValidateTmdl.csproj --locked-mode
+      - name: Parse TMDL with Microsoft TOM (without a Desktop refresh)
+        run: |
+          dotnet build --no-restore scripts/tmdl/ValidateTmdl.csproj
+          node --test scripts/test-tmdl.mjs
+      - name: Check checked-in report, source and public artifact contracts
+        run: |
+          node --check scripts/build_luminaflow_powerbi.mjs
+          node scripts/validate_portfolio.mjs
+          node scripts/source/check.mjs
+          node scripts/check-public-boundary.mjs
+      - name: Exercise fixture, negative and presentation tests
+        run: node --test scripts/test-rebuild.mjs scripts/test-portfolio.mjs scripts/test-public-boundary.mjs "tests/*.test.mjs"

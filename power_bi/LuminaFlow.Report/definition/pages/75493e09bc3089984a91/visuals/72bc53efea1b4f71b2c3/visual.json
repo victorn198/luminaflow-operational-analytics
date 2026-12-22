@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Latest simulated month KPIs vs. prior month | full-history commercial rankings",
+                    "value": "Sales cards: latest simulated month vs. prior month. Rankings: all simulated dates.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11px",
-                      "color": "#66788A"
+                      "color": "#526579"
                     }
                   }
                 ]

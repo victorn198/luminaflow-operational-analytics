@@ -93,7 +93,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#66788A'"
+                      "Value": "'#526579'"
                     }
                   }
                 }
@@ -152,7 +152,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#66788A'"
+                      "Value": "'#526579'"
                     }
                   }
                 }
@@ -268,7 +268,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000D"
+                  "Value": "0D"
                 }
               }
             },
@@ -359,7 +359,21 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "showFocusModeButton": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showOptionsMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -413,6 +427,19 @@
           }
         }
       ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Rank up to 8 client states by net revenue across all simulated dates. Bars are sorted highest first and respect the selected sales filters.'"
+                }
+              }
+            }
+          }
+        }
+      ],
       "title": [
         {
           "properties": {
@@ -426,7 +453,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Net Revenue by Client State'"
+                  "Value": "'Top 8 client states by net revenue | All dates'"
                 }
               }
             },

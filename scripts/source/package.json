@@ -1,0 +1,1 @@
+{"name":"luminaflow-power-query-check","version":"1.0.0","private":true,"type":"module","description":"Development-only syntax checks for the actual M partitions","dependencies":{"@microsoft/powerquery-parser":"6.1.0"}}

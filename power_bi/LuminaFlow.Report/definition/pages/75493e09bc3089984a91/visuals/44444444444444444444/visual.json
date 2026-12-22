@@ -60,7 +60,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Department'"
+                  "Value": "'Department (sales only)'"
                 }
               }
             },
@@ -248,6 +248,19 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Filter sales metrics and rankings by client department. Catalog inventory is not allocated by client.'"
                 }
               }
             }

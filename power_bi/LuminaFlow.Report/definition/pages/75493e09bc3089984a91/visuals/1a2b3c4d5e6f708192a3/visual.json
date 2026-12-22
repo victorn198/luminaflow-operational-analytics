@@ -68,7 +68,7 @@
             "customFormatString": {
               "expr": {
                 "Literal": {
-                  "Value": "'$ #,##0'"
+                  "Value": "'#,##0.00'"
                 }
               }
             },
@@ -82,14 +82,14 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000D"
+                  "Value": "0D"
                 }
               }
             },
             "labelPrecision": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "2D"
                 }
               }
             },
@@ -457,7 +457,7 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'vs. previous month'"
+                  "Value": "'vs. prior month (%)'"
                 }
               }
             },
@@ -487,7 +487,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#66788A'"
+                      "Value": "'#526579'"
                     }
                   }
                 }
@@ -681,6 +681,19 @@
               "expr": {
                 "Literal": {
                   "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Net revenue per distinct order in the latest simulated month, in source monetary units. A missing order denominator has no average.'"
                 }
               }
             }

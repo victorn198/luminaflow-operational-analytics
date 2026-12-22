@@ -15,12 +15,6 @@ table Products
 		summarizeBy: none
 		sourceColumn: ProductName
 
-	column Description
-		dataType: string
-		lineageTag: ee2a1386-5b66-4c45-a4ed-e4e37c4c97ff
-		summarizeBy: none
-		sourceColumn: Description
-
 	column Category
 		dataType: string
 		lineageTag: 62675595-b1de-4dc7-a70c-cb7b67f20f14
@@ -36,24 +30,8 @@ table Products
 	column UnitPrice
 		dataType: double
 		lineageTag: d9b7eaed-af43-4d84-8685-d0e3b18de9eb
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: UnitPrice
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column DiscountPct
-		dataType: double
-		lineageTag: 0c578870-bbf2-40f9-84fa-b0bac6ec9475
-		summarizeBy: average
-		sourceColumn: DiscountPct
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
-
-	column Rating
-		dataType: double
-		lineageTag: 62c9445f-78b8-4747-b251-45d3c7969234
-		summarizeBy: average
-		sourceColumn: Rating
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
@@ -64,57 +42,36 @@ table Products
 		summarizeBy: sum
 		sourceColumn: StockUnits
 
-	column AvailabilityStatus
-		dataType: string
-		lineageTag: c761c986-b9f0-43ff-b09a-ec53c8af4349
-		summarizeBy: none
-		sourceColumn: AvailabilityStatus
-
-	column MinOrderQty
-		dataType: int64
-		formatString: 0
-		lineageTag: 2b846162-a756-4356-83a3-74c504f3cb59
-		summarizeBy: sum
-		sourceColumn: MinOrderQty
-
-	column total
-		dataType: string
-		isHidden
-		lineageTag: 52c65c1a-2915-4830-a050-b9eaa995b748
-		summarizeBy: none
-		sourceColumn: total
-
-		annotation SummarizationSetBy = Automatic
-
-	column skip
-		dataType: string
-		isHidden
-		lineageTag: 5e4140a2-f441-4ae2-9b72-19d6d948c28b
-		summarizeBy: none
-		sourceColumn: skip
-
-		annotation SummarizationSetBy = Automatic
-
-	column limit
-		dataType: string
-		isHidden
-		lineageTag: 26f95874-885c-42de-8b66-f15c24f853ed
-		summarizeBy: none
-		sourceColumn: limit
-
-		annotation SummarizationSetBy = Automatic
-
 	partition Products = m
 		mode: import
 		source =
 				let
-				  Source = Json.Document(Web.Contents("https://dummyjson.com/products?limit=0"), 65001),
-				  ConvertedToTable = Table.FromRecords({Source}),
-				  ExpandedProducts = Table.ExpandListColumn(ConvertedToTable, "products"),
-				  ExpandedProductFields = Table.ExpandRecordColumn(ExpandedProducts, "products", {"id", "title", "description", "category", "price", "discountPercentage", "rating", "stock", "brand", "availabilityStatus", "minimumOrderQuantity"}, {"ProductId", "ProductName", "Description", "Category", "UnitPrice", "DiscountPct", "Rating", "StockUnits", "Brand", "AvailabilityStatus", "MinOrderQty"}),
-				  ChangedTypes = Table.TransformColumnTypes(ExpandedProductFields, {{"ProductId", Int64.Type}, {"ProductName", type text}, {"Description", type text}, {"Category", type text}, {"Brand", type text}, {"UnitPrice", type number}, {"DiscountPct", type number}, {"Rating", type number}, {"StockUnits", Int64.Type}, {"AvailabilityStatus", type text}, {"MinOrderQty", Int64.Type}})
+				    Source = Json.Document(Web.Contents("https://dummyjson.com", [
+				        RelativePath = "products", Query = [limit = "0", select = "id,title,category,brand,price,stock"], Timeout = #duration(0, 0, 0, 30)
+				    ])),
+				    Rows = Source[products],
+				    PositiveId = (n as any) as logical => (n is number) and n > 0 and Number.Mod(n, 1) = 0,
+				    Keys = List.Transform(Rows, each [id]),
+				    Complete = if (Rows is list) and Source[skip] = 0 and Source[total] > 0 and List.Count(Rows) = Source[total] and
+				                  (Source[limit] = 0 or Source[limit] = List.Count(Rows)) and
+				                  List.AllTrue(List.Transform(Keys, PositiveId)) and List.IsDistinct(Keys)
+				               then Rows else error "Incomplete source page or invalid collection keys.",
+				    StockSchema = if List.AnyTrue(List.Transform(Complete, each Record.HasFields(_, "stock"))) then Complete
+				                  else error "Products: stock field absent from the entire response.",
+				    Projected = List.Transform(StockSchema, (Product) => [
+				        ProductId = Product[id], ProductName = Product[title], Category = Product[category],
+				        Brand = Record.FieldOrDefault(Product, "brand", null), UnitPrice = Product[price], StockUnits = Record.FieldOrDefault(Product, "stock", null)
+				    ]),
+				    Valid = List.AllTrue(List.Transform(Projected, each
+				        ([ProductName] is text) and ([Category] is text) and ([UnitPrice] is number) and [UnitPrice] >= 0 and
+				        ([StockUnits] = null or (([StockUnits] is number) and [StockUnits] >= 0 and Number.Mod([StockUnits], 1) = 0)))),
+				    Typed = if Valid then Table.FromRecords(Projected, type table [
+				        ProductId = Int64.Type, ProductName = text, Category = text, Brand = nullable text,
+				        UnitPrice = number, StockUnits = nullable number
+				    ]) else error "Products: invalid item, price or known stock.",
+				    Output = Table.TransformColumnTypes(Typed, {{"StockUnits", Int64.Type}})
 				in
-				  ChangedTypes
+				    Output
 
 	annotation PBI_NavigationStepName = Navigation
 

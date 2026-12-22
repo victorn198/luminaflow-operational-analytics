@@ -297,6 +297,19 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Reset category, brand, client state and department to their default selections.'"
+                }
+              }
+            }
+          }
+        }
       ]
     }
   },

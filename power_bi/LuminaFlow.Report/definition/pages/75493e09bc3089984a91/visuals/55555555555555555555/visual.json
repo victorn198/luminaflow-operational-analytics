@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Source: DummyJSON public API | deterministic simulated order dates",
+                    "value": "DummyJSON sample | Simulated order dates | Currency not specified",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "10px",
-                      "color": "#66788A"
+                      "color": "#526579"
                     }
                   }
                 ]

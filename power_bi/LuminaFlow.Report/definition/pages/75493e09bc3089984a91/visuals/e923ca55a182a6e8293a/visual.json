@@ -359,7 +359,21 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "showFocusModeButton": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "showOptionsMenu": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -413,6 +427,19 @@
           }
         }
       ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Rank up to ten products by net revenue across all simulated dates. Read each product''s category, net revenue, units sold and weighted discount rate. Sales filters apply.'"
+                }
+              }
+            }
+          }
+        }
+      ],
       "title": [
         {
           "properties": {
@@ -426,7 +453,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top Products'"
+                  "Value": "'Top 10 products by net revenue | All dates'"
                 }
               }
             },

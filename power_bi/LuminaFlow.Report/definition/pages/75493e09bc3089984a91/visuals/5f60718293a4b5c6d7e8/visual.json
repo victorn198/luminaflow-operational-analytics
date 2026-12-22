@@ -67,6 +67,19 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'LuminaFlow logo.'"
+                }
+              }
+            }
+          }
+        }
       ]
     }
   },

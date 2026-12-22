@@ -68,7 +68,7 @@
             "customFormatString": {
               "expr": {
                 "Literal": {
-                  "Value": "'$ #,##0'"
+                  "Value": "'#,##0'"
                 }
               }
             },
@@ -82,7 +82,7 @@
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "1000D"
+                  "Value": "0D"
                 }
               }
             },
@@ -457,7 +457,7 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'vs. previous month'"
+                  "Value": "'vs. prior month (%)'"
                 }
               }
             },
@@ -487,7 +487,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#66788A'"
+                      "Value": "'#526579'"
                     }
                   }
                 }
@@ -687,6 +687,19 @@
           }
         }
       ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Sales after line discounts in the latest simulated month, shown in source monetary units. Change is relative to the prior calendar month.'"
+                }
+              }
+            }
+          }
+        }
+      ],
       "title": [
         {
           "properties": {
@@ -699,8 +712,13 @@
             },
             "text": {
               "expr": {
-                "Literal": {
-                  "Value": "'Net Revenue'"
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "SalesLines"
+                    }
+                  },
+                  "Property": "Net Revenue Card Title"
                 }
               }
             },
