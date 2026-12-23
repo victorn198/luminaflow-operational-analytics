@@ -26,3 +26,5 @@ A amostra tem 208 carrinhos fictícios e 800 linhas de venda. Um produto pode ap
 O Power Query importa produtos, clientes e linhas de carrinho. Calendário, clientes e produtos filtram as vendas em um modelo estrela. O produto é o projeto Power BI versionado em PBIP, PBIR e TMDL; não depende de um site ou de um PBIX. Veja [o modelo](docs/data-model.md), [o mapa do repositório](CONTEXT.md), [os testes](.github/workflows/quality.yml) e [as regras de segurança](SECURITY.md).
 
 Código e materiais autorais: [MIT](LICENSE). Os dados fictícios de terceiros seguem os termos da fonte.
+
+[Como conferir os números e o que ainda não foi executado no Desktop](verification/README.md).

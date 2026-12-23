@@ -12,3 +12,5 @@ For visual-specific checks, including the type of change shown in each card and 
 A worked example (illustrative, not an API result): SKU A sells 12 units and has 5 in stock; SKU B sells 4 units and has 40 in stock. A 25% buffer and 10-unit floor give targets of 15 and 10. The shortfalls are **10 and 0**: the operational total is **10**, not 15 from applying the target to combined demand and subtracting minimum stock, and not 0 from pooling all stock. That shortfall is not a purchase order: demand reflects simulated data and supplier or warehouse constraints are not modeled.
 
 If a query or visual fails, capture its scope and exact observed value. A successful schema check or a historical screenshot does not substitute for this step. Close the disposable copy without committing local caches or saved query tabs.
+
+**Machine-readable native check:** run [the three-scope export](../verification/native-audit.dax) on the refreshed model and [compare its unformatted CSV](../verification/README.md). Keep this gate pending until you actually have the native output.

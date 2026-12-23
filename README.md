@@ -26,3 +26,5 @@ The sample contains 208 synthetic carts and 800 line items. A product can occur 
 Power Query imports products, clients and cart lines. Calendar, Clients and Products filter SalesLines in a star schema. PBIP, PBIR and TMDL are the versioned product; a website or PBIX binary is not required. See [model grain and relationships](docs/data-model.md), [the working map](CONTEXT.md), [the engineering checks](.github/workflows/quality.yml) and [security boundaries](SECURITY.md).
 
 Repository code and authored assets: [MIT](LICENSE). The third-party synthetic data remains subject to its source terms.
+
+[Numerical trust: independent reference, negative controls and Desktop acceptance](verification/README.md).

@@ -12,3 +12,5 @@ The shared product entry is [LuminaFlow.pbip](power_bi/LuminaFlow.pbip); [reposi
 **Release evidence.** For an inventory or period change, follow the [reviewed source readout](docs/decisions-and-limitations.md), then run the [Desktop acceptance queries](scripts/desktop_acceptance.dax) on a refreshed local copy. A checked-in screenshot is historical; consulting it or passing repository CI does not certify the new visuals. The [Desktop guide](docs/desktop-acceptance.md) lists the scope, grain and evidence to record.
 
 **Review method.** [PStack](https://github.com/backnotprop/pstack/tree/8dc8b6a4d148e04599f0f09ea5043e7a8f87a343/skills) complements this map: separate model, ingestion, report, release and QA changes; challenge the proposed stock total against per-SKU evidence; test incomplete pages, missing stock, invalid references and a missing comparison before accepting a change. No runtime rewrite or performance claim follows from a faster structural check. [Source](docs/source-contract.md), [DAX](docs/desktop-acceptance.md) and [report](docs/report-acceptance.md) checks have different scopes.
+
+[Numerical acceptance and field lineage](verification/README.md).
