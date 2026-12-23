@@ -253,6 +253,19 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Filter sales metrics, rankings and catalog inventory by product category.'"
+                }
+              }
+            }
+          }
+        }
       ]
     }
   },

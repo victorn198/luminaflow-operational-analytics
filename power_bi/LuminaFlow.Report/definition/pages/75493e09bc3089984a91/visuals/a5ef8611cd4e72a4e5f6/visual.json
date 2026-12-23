@@ -457,7 +457,7 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'vs. previous month'"
+                  "Value": "'vs. prior month (pp)'"
                 }
               }
             },
@@ -487,7 +487,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#66788A'"
+                      "Value": "'#526579'"
                     }
                   }
                 }
@@ -681,6 +681,19 @@
               "expr": {
                 "Literal": {
                   "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Discount value as a share of gross sales in the latest simulated month. Change from the prior month is in percentage points, not relative percent. No rate if gross sales are zero.'"
                 }
               }
             }

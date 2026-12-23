@@ -1,0 +1,57 @@
+// Read-only queries for Power BI Desktop, after refreshing a local copy of the PBIP.
+// Each EVALUATE returns a separate result. No DEFINE MEASURE or model updates.
+
+// 1. Latest month must be the same across categories, not the latest sale for each.
+EVALUATE
+SUMMARIZECOLUMNS(
+    'Products'[Category],
+    "AnchorMonth", [Latest Operational Month],
+    "CurrentNet", [Net Revenue Current Month],
+    "PriorNet", [Net Revenue Previous Month],
+    "CurrentDiscount", [Weighted Discount Rate Current Month],
+    "PriorDiscount", [Weighted Discount Rate Previous Month],
+    "DiscountDeltaPP", [Weighted Discount Rate MoM]
+)
+ORDER BY 'Products'[Category]
+
+// 2. Evaluate a selected catalog independently of customer geography.
+// Stock/shortage are not a distribution of warehouse inventory among client states.
+EVALUATE
+SUMMARIZECOLUMNS(
+    'Clients'[State],
+    "AnchorMonth", [Latest Operational Month],
+    "LocalNet", [Net Revenue Current Month],
+    "CatalogStock", [Current Stock],
+    "CatalogGap", [Reorder Qty]
+)
+ORDER BY 'Clients'[State]
+
+// 3. A total shortfall is the sum of positive SKU gaps: no pooling excess stock.
+// A missing stock record for a demand-eligible SKU makes the total unknown.
+// In that case the known subtotal below is NOT an alternative total.
+EVALUATE
+ROW(
+    "CatalogGap", [Reorder Qty],
+    "KnownSkuGaps", SUMX(VALUES('Products'[ProductId]), [Reorder Qty]),
+    "EligibleSkusMissingStock", COUNTROWS(
+        FILTER(VALUES('Products'[ProductId]),
+            NOT ISBLANK([Target Stock]) && ISBLANK([Current Stock]))
+    ) + 0,
+    "HasOneStatusForCatalog", NOT ISBLANK([Stock Status])
+)
+
+// 4. Inspect the largest known shortfalls, tying by stable product ID.
+EVALUATE
+TOPN(
+    10,
+    FILTER(
+        SUMMARIZECOLUMNS(
+            'Products'[ProductId], 'Products'[Product Name],
+            "Available", [Current Stock], "IllustrativeTarget", [Target Stock],
+            "Gap", [Reorder Qty], "Status", [Stock Status]
+        ),
+        [Gap] > 0
+    ),
+    [Gap], DESC, 'Products'[ProductId], ASC
+)
+ORDER BY [Gap] DESC, 'Products'[ProductId] ASC

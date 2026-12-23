@@ -4,6 +4,8 @@
 
 **Process.** Follow the page ID from the index to the visual's JSON. Determine whether the builder owns that element before editing generated output. The builder also removes obsolete visual directories: do not run it as a read-only test. For an intentional rebuild, use an isolated branch and review all affected visuals and bookmarks.
 
-**Outputs.** Version the reviewed PBIR changes under [the report definition](../../../power_bi/LuminaFlow.Report/definition/) and corresponding builder changes when applicable. Update the [approved screenshot](../../../assets/screenshots/operational-overview.png) only from a verified visual state.
+**Outputs.** Version the reviewed PBIR changes under [the report definition](../../../power_bi/LuminaFlow.Report/definition/) and corresponding builder changes when applicable. Update the [historical screenshot](../../../assets/screenshots/operational-overview.png) only from a verified visual state.
 
 **Check.** From the repository root run `node --check scripts/build_luminaflow_powerbi.mjs` and `node scripts/validate_portfolio.mjs`. In Desktop open [the report project](../../../power_bi/LuminaFlow.pbip), change a slicer, reset filters and verify the intended table sorting and visuals persist. Repository validation checks artifact structure, not appearance or bookmark behavior.
+
+**Evidence handoff.** Keep slicer geography separate from warehouse stock. Before taking a replacement screenshot, perform the [Desktop acceptance](../../desktop-acceptance.md): check the selected scopes, tab order, visible units, reset and visual sort. Never regenerate a look-alike with another renderer.

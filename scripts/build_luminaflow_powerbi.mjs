@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { buildGuide } from "./stakeholder-guide.mjs";
 import path from "node:path";
 
 const root = path.resolve(import.meta.dirname, "..");
@@ -63,17 +64,22 @@ function position(x, y, width, height, z, tabOrder) {
   return { x, y, z, height, width, tabOrder };
 }
 
-function cleanContainer({ title = null, padding = 12 } = {}) {
+const accessibleName = (description) => [{ properties: { altText: textLit(description) } }];
+
+function cleanContainer({ title = null, description, padding = 12, inspectable = false } = {}) {
   const vco = {
     background: [{ properties: { show: lit("true"), color: color("#FFFFFF"), transparency: lit("0D") } }],
     border: [{ properties: { show: lit("true"), color: color("#DCE5F0"), width: lit("1D"), radius: lit("6D") } }],
-    visualHeader: [{ properties: { show: lit("false") } }],
+    visualHeader: [{ properties: inspectable
+      ? { show: lit("true"), showFocusModeButton: lit("true"), showOptionsMenu: lit("true") }
+      : { show: lit("false") } }],
     dropShadow: [{ properties: { show: lit("false") } }],
     padding: [{ properties: { top: lit(`${padding}D`), bottom: lit(`${padding}D`), left: lit(`${padding}D`), right: lit(`${padding}D`) } }],
   };
+  if (description) vco.general = accessibleName(description);
   if (title) {
     vco.title = [{ properties: {
-      show: lit("true"), text: textLit(title), fontFamily: textLit("Segoe UI Semibold"),
+      show: lit("true"), text: typeof title === "string" ? textLit(title) : title, fontFamily: textLit("Segoe UI Semibold"),
       fontSize: lit("11D"), fontColor: color("#103A73"), alignment: textLit("left"),
     } }];
   }
@@ -103,7 +109,7 @@ function createTextbox(id, options) {
   setTextbox(id, options);
 }
 
-function setCard(id, { label, field, deltaField, deltaColorField, x, formatString, displayUnits = 0, precision = 0 }) {
+function setCard(id, { label, title = label, description, comparison = "vs. prior month (%)", field, deltaField, deltaColorField, x, formatString, displayUnits = 0, precision = 0 }) {
   const json = readJson(visualPath(id));
   const metadata = field.queryRef;
   const selectorId = `field-${id.slice(0, 8)}-${id.slice(8, 12)}-${id.slice(12, 16)}-${id.slice(16, 20)}-${id.slice(0, 12)}`;
@@ -149,8 +155,8 @@ function setCard(id, { label, field, deltaField, deltaColorField, x, formatStrin
       showBlankAs: textLit("--"), textWrap: lit("false"),
     } }],
     referenceLabelTitle: [{ selector: { metadata }, properties: {
-      show: lit("true"), titleText: textLit("vs. previous month"), titleContentType: textLit("custom"),
-      titleFontFamily: textLit("Segoe UI"), titleFontSize: lit("8D"), titleFontColor: color("#66788A"),
+      show: lit("true"), titleText: textLit(comparison), titleContentType: textLit("custom"),
+      titleFontFamily: textLit("Segoe UI"), titleFontSize: lit("8D"), titleFontColor: color("#526579"),
       titleTransparency: lit("0D"), textWrap: lit("false"),
     } }],
     referenceLabelDetail: [{ selector: { metadata }, properties: { show: lit("false"), showBlankAs: textLit("--") } }],
@@ -158,7 +164,7 @@ function setCard(id, { label, field, deltaField, deltaColorField, x, formatStrin
       position: textLit("below"), horizontalAlignment: textLit("left"),
     } }],
   };
-  json.visual.visualContainerObjects = cleanContainer({ title: label, padding: 8 });
+  json.visual.visualContainerObjects = cleanContainer({ title, description, padding: 8 });
   json.isHidden = false;
   writeJson(visualPath(id), json);
 }
@@ -179,7 +185,9 @@ function createSlicer(id, { table, property, label, x }) {
         } }],
         items: [{ properties: { fontFamily: textLit("Segoe UI"), textSize: lit("9D"), fontColor: color("#344054") } }],
       },
-      visualContainerObjects: cleanContainer({ padding: 0 }),
+      visualContainerObjects: cleanContainer({ padding: 0, description: table === "Products"
+        ? `Filter sales metrics, rankings and catalog inventory by product ${property.toLowerCase()}.`
+        : `Filter sales metrics and rankings by client ${property.toLowerCase()}. Catalog inventory is not allocated by client.` }),
     },
     isHidden: false,
   };
@@ -258,26 +266,27 @@ function setChart(id, { title, category, x, width, top, alias }) {
   })] };
   json.visual.objects = {
     categoryAxis: [{ properties: {
-      fontFamily: textLit("Segoe UI"), fontSize: lit("9D"), labelColor: color("#66788A"),
+      fontFamily: textLit("Segoe UI"), fontSize: lit("9D"), labelColor: color("#526579"),
       showAxisTitle: lit("false"), preferredCategoryWidth: lit("12D"), innerPadding: lit("25D"),
     } }],
     valueAxis: [{ properties: {
-      show: lit("true"), fontFamily: textLit("Segoe UI"), fontSize: lit("9D"), labelColor: color("#66788A"),
+      show: lit("true"), fontFamily: textLit("Segoe UI"), fontSize: lit("9D"), labelColor: color("#526579"),
       gridlineShow: lit("true"), gridlineColor: color("#E9EEF5"), showAxisTitle: lit("false"),
     } }],
     legend: [{ properties: { show: lit("false") } }],
     dataPoint: [{ properties: { defaultColor: color("#1676D2"), borderShow: lit("false") } }],
     labels: [{ properties: {
       show: lit("true"), color: color("#103A73"), fontFamily: textLit("Segoe UI Semibold"),
-      fontSize: lit("9D"), labelPosition: textLit("OutsideEnd"), labelDisplayUnits: lit("1000D"), labelPrecision: lit("0D"),
+      fontSize: lit("9D"), labelPosition: textLit("OutsideEnd"), labelDisplayUnits: lit("0D"), labelPrecision: lit("0D"),
     } }],
   };
-  json.visual.visualContainerObjects = cleanContainer({ title, padding: 12 });
+  json.visual.visualContainerObjects = cleanContainer({ title, inspectable: true, description:
+    `Rank up to ${top} ${category.field.Column.Property === "State" ? "client states" : "product categories"} by net revenue across all simulated dates. Bars are sorted highest first and respect the selected sales filters.` });
   json.isHidden = false;
   writeJson(visualPath(id), json);
 }
 
-function setTable(id, { title, fields, x, width, sortField, direction = "Descending", topFilter = null, extraFilters = [], conditionalFontColors = [] }) {
+function setTable(id, { title, description, fields, x, width, sortField, direction = "Descending", topFilter = null, extraFilters = [], conditionalFontColors = [] }) {
   const json = readJson(visualPath(id));
   json.position = position(x, 640, width, 228, 30000, 40000 + x);
   json.visual.query = {
@@ -307,7 +316,7 @@ function setTable(id, { title, fields, x, width, sortField, direction = "Descend
       selector: { data: [{ dataViewWildcard: { matchingOption: 1 } }], metadata: target.queryRef },
     });
   }
-  json.visual.visualContainerObjects = { ...cleanContainer({ title, padding: 8 }), stylePreset: [{ properties: { name: textLit("None") } }] };
+  json.visual.visualContainerObjects = { ...cleanContainer({ title, description, padding: 8, inspectable: true }), stylePreset: [{ properties: { name: textLit("None") } }] };
   json.isHidden = false;
   writeJson(visualPath(id), json);
 }
@@ -316,6 +325,8 @@ function setResetNavigator() {
   const json = readJson(visualPath(ids.reset));
   json.position = position(1216, 96, 352, 80, 10000, 11216);
   json.isHidden = false;
+  json.visual.visualContainerObjects ??= {};
+  json.visual.visualContainerObjects.general = accessibleName("Reset category, brand, client state and department to their default selections.");
   json.visual.objects.fill[0].properties.fillColor = color("#EAF3FC");
   json.visual.objects.fill[0].properties.transparency = lit("0D");
   json.visual.objects.outline[0].properties.lineColor = color("#B7D3EE");
@@ -380,6 +391,8 @@ function updateHeader() {
   const logo = readJson(visualPath(ids.logo));
   logo.position = position(32, 20, 180, 56, 100, 100);
   logo.visual.objects.general[0].properties.imageUrl.expr.ResourcePackageItem.ItemName = finalLogoName;
+  logo.visual.visualContainerObjects ??= {};
+  logo.visual.visualContainerObjects.general = accessibleName("LuminaFlow logo.");
   logo.isHidden = false;
   writeJson(visualPath(ids.logo), logo);
 
@@ -389,14 +402,14 @@ function updateHeader() {
     colorHex: "#103A73", fontFamily: "Segoe UI Semibold", z: 110,
   });
   setTextbox(ids.subtitle, {
-    text: "Latest simulated month KPIs vs. prior month | full-history commercial rankings",
+    text: "Sales cards: latest vs. prior month. Rankings: all dates. See tabs: Regras de vendas / Regras de estoque.",
     x: 232, y: 54, width: 760, height: 22, fontSize: 11,
-    colorHex: "#66788A", z: 111,
+    colorHex: "#526579", z: 111,
   });
   createTextbox(ids.source, {
-    text: "Source: DummyJSON public API | deterministic simulated order dates",
+    text: "DummyJSON sample | Simulated order dates | Currency not specified",
     x: 1040, y: 38, width: 528, height: 22, fontSize: 10,
-    colorHex: "#66788A", z: 112,
+    colorHex: "#526579", z: 112,
   });
 }
 
@@ -429,30 +442,32 @@ updateTheme();
 updatePage();
 updateHeader();
 
-setCard(ids.netRevenue, { label: "Net Revenue", field: measure("SalesLines", "Net Revenue Current Month"), deltaField: measure("SalesLines", "Net Revenue MoM"), deltaColorField: measure("SalesLines", "Net Revenue MoM Color"), x: 32, formatString: "$ #,##0", displayUnits: 1000 });
-setCard(ids.orders, { label: "Orders", field: measure("SalesLines", "Orders Current Month"), deltaField: measure("SalesLines", "Orders MoM"), deltaColorField: measure("SalesLines", "Orders MoM Color"), x: 288, formatString: "#,##0" });
-setCard(ids.units, { label: "Units Sold", field: measure("SalesLines", "Units Sold Current Month"), deltaField: measure("SalesLines", "Units Sold MoM"), deltaColorField: measure("SalesLines", "Units Sold MoM Color"), x: 544, formatString: "#,##0" });
-setCard(ids.aov, { label: "Average Order Value", field: measure("SalesLines", "Average Order Value Current Month"), deltaField: measure("SalesLines", "Average Order Value MoM"), deltaColorField: measure("SalesLines", "Average Order Value MoM Color"), x: 800, formatString: "$ #,##0", displayUnits: 1000, precision: 1 });
-setCard(ids.clients, { label: "Active Clients", field: measure("SalesLines", "Active Clients Current Month"), deltaField: measure("SalesLines", "Active Clients MoM"), deltaColorField: measure("SalesLines", "Active Clients MoM Color"), x: 1056, formatString: "#,##0" });
-setCard(ids.discount, { label: "Weighted Discount Rate", field: measure("SalesLines", "Weighted Discount Rate Current Month"), deltaField: measure("SalesLines", "Weighted Discount Rate MoM"), deltaColorField: measure("SalesLines", "Weighted Discount Rate MoM Color"), x: 1312, formatString: "0.0%", precision: 1 });
+setCard(ids.netRevenue, { label: "Net Revenue", title: { expr: measure("SalesLines", "Net Revenue Card Title").field }, description: "Sales after line discounts in the latest simulated month, shown in source monetary units. Change is relative to the prior calendar month.", field: measure("SalesLines", "Net Revenue Current Month"), deltaField: measure("SalesLines", "Net Revenue MoM"), deltaColorField: measure("SalesLines", "Net Revenue MoM Color"), x: 32, formatString: "#,##0" });
+setCard(ids.orders, { label: "Orders", description: "Distinct orders in the latest simulated month, compared with the prior calendar month. Sales filters change the orders counted, not the reporting month.", field: measure("SalesLines", "Orders Current Month"), deltaField: measure("SalesLines", "Orders MoM"), deltaColorField: measure("SalesLines", "Orders MoM Color"), x: 288, formatString: "#,##0" });
+setCard(ids.units, { label: "Units Sold", description: "Units on selected sales lines in the latest simulated month, compared with the prior calendar month.", field: measure("SalesLines", "Units Sold Current Month"), deltaField: measure("SalesLines", "Units Sold MoM"), deltaColorField: measure("SalesLines", "Units Sold MoM Color"), x: 544, formatString: "#,##0" });
+setCard(ids.aov, { label: "Average Order Value", description: "Net revenue per distinct order in the latest simulated month, in source monetary units. A missing order denominator has no average.", field: measure("SalesLines", "Average Order Value Current Month"), deltaField: measure("SalesLines", "Average Order Value MoM"), deltaColorField: measure("SalesLines", "Average Order Value MoM Color"), x: 800, formatString: "#,##0.00", precision: 2 });
+setCard(ids.clients, { label: "Active Clients", description: "Distinct clients with sales in the latest simulated month, compared with the prior calendar month.", field: measure("SalesLines", "Active Clients Current Month"), deltaField: measure("SalesLines", "Active Clients MoM"), deltaColorField: measure("SalesLines", "Active Clients MoM Color"), x: 1056, formatString: "#,##0" });
+setCard(ids.discount, { label: "Weighted Discount Rate", comparison: "vs. prior month (pp)", description: "Discount value as a share of gross sales in the latest simulated month. Change from the prior month is in percentage points, not relative percent. No rate if gross sales are zero.", field: measure("SalesLines", "Weighted Discount Rate Current Month"), deltaField: measure("SalesLines", "Weighted Discount Rate MoM"), deltaColorField: measure("SalesLines", "Weighted Discount Rate MoM Color"), x: 1312, formatString: "0.0%", precision: 1 });
 
 createSlicer(ids.categorySlicer, { table: "Products", property: "Category", label: "Category", x: 32 });
 createSlicer(ids.brandSlicer, { table: "Products", property: "Brand", label: "Brand", x: 328 });
-createSlicer(ids.stateSlicer, { table: "Clients", property: "State", label: "Client State", x: 624 });
-createSlicer(ids.departmentSlicer, { table: "Clients", property: "Department", label: "Department", x: 920 });
+createSlicer(ids.stateSlicer, { table: "Clients", property: "State", label: "Client State (sales only)", x: 624 });
+createSlicer(ids.departmentSlicer, { table: "Clients", property: "Department", label: "Department (sales only)", x: 920 });
 setResetNavigator();
 
-setChart(ids.categoryChart, { title: "Net Revenue by Category", category: column("Products", "Category"), x: 32, width: 920, top: 10, alias: "p" });
-setChart(ids.stateChart, { title: "Net Revenue by Client State", category: column("Clients", "State"), x: 968, width: 600, top: 8, alias: "c" });
+setChart(ids.categoryChart, { title: "Top 10 categories by net revenue | All dates", category: column("Products", "Category"), x: 32, width: 920, top: 10, alias: "p" });
+setChart(ids.stateChart, { title: "Top 8 client states by net revenue | All dates", category: column("Clients", "State"), x: 968, width: 600, top: 8, alias: "c" });
 
 setTable(ids.topProducts, {
-  title: "Top Products",
+  title: "Top 10 products by net revenue | All dates",
+  description: "Rank up to ten products by net revenue across all simulated dates. Read each product's category, net revenue, units sold and weighted discount rate. Sales filters apply.",
   fields: [column("Products", "Product Name"), column("Products", "Category"), measure("SalesLines", "Net Revenue"), measure("SalesLines", "Units Sold"), measure("SalesLines", "Weighted Discount Rate")],
   x: 32, width: 920, sortField: measure("SalesLines", "Net Revenue"),
   topFilter: { table: "Products", property: "Product Name", alias: "p", top: 10 },
 });
 setTable(ids.inventory, {
-  title: "Inventory Watch",
+  title: "Inventory Watch | Modeled gaps by product",
+  description: "Largest modeled reorder gaps first. Only category and brand filter catalog stock and all-date demand. Unknown stock or no observed demand gives no proposal. Quantities are for review, not purchase orders.",
   fields: [column("Products", "Product Name"), measure("SalesLines", "Current Stock"), measure("SalesLines", "Target Stock"), measure("SalesLines", "Reorder Qty"), measure("SalesLines", "Stock Status")],
   x: 968, width: 600, sortField: measure("SalesLines", "Reorder Qty"), direction: "Descending",
   conditionalFontColors: [{ target: measure("SalesLines", "Stock Status"), colorField: measure("SalesLines", "Stock Status Color") }],
@@ -462,5 +477,6 @@ fs.rmSync(path.join(visualsRoot, ids.obsoleteTable), { recursive: true, force: t
 for (const id of obsoleteTextboxes) fs.rmSync(path.join(visualsRoot, id), { recursive: true, force: true });
 
 updateBookmarks();
+buildGuide(reportRoot);
 
 console.log("LuminaFlow Power BI report rebuilt from the approved specification.");

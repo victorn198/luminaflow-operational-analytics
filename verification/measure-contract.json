@@ -1,0 +1,319 @@
+{
+  "sourceLedgerSha256": "ba6b51f8bc93e24044b11970e97bf33409c6032c64cfe562d61ef586a36f551f",
+  "classes": {
+    "Net Revenue": "numeric-commercial",
+    "Gross Revenue": "numeric-commercial",
+    "Discount Value": "numeric-commercial",
+    "Units Sold": "numeric-commercial",
+    "Orders": "numeric-commercial",
+    "Weighted Discount Rate": "numeric-commercial",
+    "Average Order Value": "numeric-commercial",
+    "Active Clients": "numeric-commercial",
+    "Latest Operational Month": "global-date",
+    "Net Revenue Card Title": "display-title",
+    "Net Revenue Current Month": "numeric-commercial",
+    "Net Revenue Previous Month": "numeric-commercial",
+    "Net Revenue MoM": "numeric-commercial",
+    "Net Revenue MoM Color": "display-color",
+    "Orders Current Month": "numeric-commercial",
+    "Orders Previous Month": "numeric-commercial",
+    "Orders MoM": "numeric-commercial",
+    "Orders MoM Color": "display-color",
+    "Units Sold Current Month": "numeric-commercial",
+    "Units Sold Previous Month": "numeric-commercial",
+    "Units Sold MoM": "numeric-commercial",
+    "Units Sold MoM Color": "display-color",
+    "Average Order Value Current Month": "numeric-commercial",
+    "Average Order Value Previous Month": "numeric-commercial",
+    "Average Order Value MoM": "numeric-commercial",
+    "Average Order Value MoM Color": "display-color",
+    "Active Clients Current Month": "numeric-commercial",
+    "Active Clients Previous Month": "numeric-commercial",
+    "Active Clients MoM": "numeric-commercial",
+    "Active Clients MoM Color": "display-color",
+    "Weighted Discount Rate Current Month": "numeric-commercial",
+    "Weighted Discount Rate Previous Month": "numeric-commercial",
+    "Weighted Discount Rate MoM": "numeric-commercial",
+    "Weighted Discount Rate MoM Color": "display-color",
+    "Current Stock": "numeric-inventory",
+    "Target Stock": "numeric-inventory",
+    "Reorder Qty": "numeric-inventory",
+    "Stock Status": "business-classification",
+    "Stock Status Color": "display-color"
+  },
+  "sourceFields": {
+    "Net Revenue": "carts.products.discountedTotal",
+    "Gross Revenue": "carts.products.total",
+    "Discount Value": "carts.products.discountedTotal + carts.products.total",
+    "Units Sold": "carts.products.quantity",
+    "Orders": "carts.id",
+    "Weighted Discount Rate": "carts.products.discountedTotal + carts.products.total",
+    "Average Order Value": "carts.products.discountedTotal + cart id",
+    "Active Clients": "carts.userId",
+    "Latest Operational Month": "cart id => simulated date",
+    "Net Revenue Card Title": "cart id => simulated date",
+    "Net Revenue Current Month": "carts.products.discountedTotal",
+    "Net Revenue Previous Month": "carts.products.discountedTotal",
+    "Net Revenue MoM": "carts.products.discountedTotal",
+    "Net Revenue MoM Color": "carts.products.discountedTotal",
+    "Orders Current Month": "carts.id",
+    "Orders Previous Month": "carts.id",
+    "Orders MoM": "carts.id",
+    "Orders MoM Color": "carts.id",
+    "Units Sold Current Month": "carts.products.quantity",
+    "Units Sold Previous Month": "carts.products.quantity",
+    "Units Sold MoM": "carts.products.quantity",
+    "Units Sold MoM Color": "carts.products.quantity",
+    "Average Order Value Current Month": "carts.products.discountedTotal + cart id",
+    "Average Order Value Previous Month": "carts.products.discountedTotal + cart id",
+    "Average Order Value MoM": "carts.products.discountedTotal + cart id",
+    "Average Order Value MoM Color": "carts.products.discountedTotal + cart id",
+    "Active Clients Current Month": "carts.userId",
+    "Active Clients Previous Month": "carts.userId",
+    "Active Clients MoM": "carts.userId",
+    "Active Clients MoM Color": "carts.userId",
+    "Weighted Discount Rate Current Month": "carts.products.discountedTotal + carts.products.total",
+    "Weighted Discount Rate Previous Month": "carts.products.discountedTotal + carts.products.total",
+    "Weighted Discount Rate MoM": "carts.products.discountedTotal + carts.products.total",
+    "Weighted Discount Rate MoM Color": "carts.products.discountedTotal + carts.products.total",
+    "Current Stock": "products.stock",
+    "Target Stock": "carts.products.quantity / product key",
+    "Reorder Qty": "products.stock + carts.products.quantity / product key",
+    "Stock Status": "products.stock + carts.products.quantity / product key",
+    "Stock Status Color": "products.stock + carts.products.quantity / product key"
+  },
+  "expressionSha256": {
+    "Net Revenue": "1b0fd366198899f03d10a1ba3be426e82ca76c997456b657a9f24a550865d3ee",
+    "Gross Revenue": "2b88fd6d9f95c2d01211ea058326b159fe9c572db6e38ecafedeb1ab8164652b",
+    "Discount Value": "c812504118383f21bc43add0dc8127a1818ad09d87dee17f09b39ebfad420981",
+    "Units Sold": "abc4bcf4274ad10620ce91248f7b7feadcc9663588bcc28d73acfdd90a1be642",
+    "Orders": "637e2b84b246bc123758c7566338479c96338e8c96bbf4a88a49f189ff43464e",
+    "Weighted Discount Rate": "38df26d6e867138a7ef626c7ee1213ce6f395432e58eb2afd0df4d4494471474",
+    "Average Order Value": "bc46011b5586442c6f71fc330b48a2389023443d929aea1d2cc681ca79b121a5",
+    "Active Clients": "e6a683e9432b5f814f0dee693b80bb0add8e286217b4124b14fd97307337c9ed",
+    "Latest Operational Month": "94398dbb72ebf47e49eb2bda4c855e38bcf4d59d8da2831882482cff050cb9c5",
+    "Net Revenue Card Title": "97ee10249e477b5310acafefe8db63695340b0d012202b2d63901c39fabe057c",
+    "Net Revenue Current Month": "f5a904962256ba7306c043204d34e6e26b33156319dc70d54bc75bc06d0be356",
+    "Net Revenue Previous Month": "729463bf5b806986027dc8f6378ff17a0c40370cf54f43438a2fef96a525dafc",
+    "Net Revenue MoM": "a15b6462c661525973f026f82d498c14816f623d2264c9678347a00ff611e0ee",
+    "Net Revenue MoM Color": "12116c991f21dea7eb06a9775f21e8dcc5ff2182c06a5284a6e9b78cbb375583",
+    "Orders Current Month": "9fa3d291cf203af039fc63f492117905572757c623bbae027a5842df23051178",
+    "Orders Previous Month": "514e387b4e6e4890e5cf5bf4180b069dd0201ee4fd6794bfa6ab41929cea0911",
+    "Orders MoM": "7d51fc25b0e0af01c0860a180e706f25268dc69423098116eda57562b9413377",
+    "Orders MoM Color": "5c2f2d2faa5a37d1f95d9f3215517d49d3f54e31f4a35dd2f034db643ae8f1b8",
+    "Units Sold Current Month": "7d6575feac115c74316558d9bad8489fc28c1429b6fbf24423c374929c9b31d2",
+    "Units Sold Previous Month": "b09cc892f3c24084343b6c3fb033797b7eb77b0a40b050758b99cabab6769bcb",
+    "Units Sold MoM": "9c985558df2afa279c8ab9af1b5a7f7f90377598a290c7b383b92e7ad3832d17",
+    "Units Sold MoM Color": "de097ec55fa75a98c609890481289d24622df8ec7c20ae5cab2db21ca00ce46a",
+    "Average Order Value Current Month": "3979eaf93c63071580d6e74a29ba9ea415197f1d8e65d7a09f726fd9e943e10d",
+    "Average Order Value Previous Month": "646fe7b34ee749b38b8d66bcb14c0fe20f8e2110193d55603827d05e2ffe636a",
+    "Average Order Value MoM": "185076b64d68b9ae54e1038cc49e76c034633ccbaaf08945c48df63c3522daf2",
+    "Average Order Value MoM Color": "bb83e0d521b2d4a643887e1e0683016c229ac86e501c1a08ad9f1eba807158cb",
+    "Active Clients Current Month": "90a759ff7894b572199a831d773afc7338c2f5552bef13f40af84848e25f58bb",
+    "Active Clients Previous Month": "66a3ec353854ecfdca4825c61315b803358fd9bbd0b2808990b19338cd8c3009",
+    "Active Clients MoM": "c5773da075b8807468e9aedc220799a3c4da4084d62446a2222b836c1a3067f3",
+    "Active Clients MoM Color": "56fe0a7925c2099d32449b6207f971ea506c5a98d8ccdeda336984146f530712",
+    "Weighted Discount Rate Current Month": "9d2e614f107634b958bd21f12675dbcabbf9ae95775859d5fe078eefd36131f2",
+    "Weighted Discount Rate Previous Month": "b9b9af4b7ebd96c3a77585e9051af7a5e43a35b24d7dede2bfefb235f25ae16e",
+    "Weighted Discount Rate MoM": "137813eb4f919b43ebc133f34d49489fbc4c22a67cefc4cb5c7bfc6bbf82be61",
+    "Weighted Discount Rate MoM Color": "caeb45293391b6bbe64a32862e35918758f5e7c325881d01e4ab077ac9abf5af",
+    "Current Stock": "a8bfcef7d68284c193ce2a0ea0dc88deff8c983ec4df6f3793c2366e03d42ef3",
+    "Target Stock": "c699b0e290a0a73d0205f0378fa7094559d9df0bd2af0b95a5827ba1de505015",
+    "Reorder Qty": "31ab4e6ca999698cfc1aeb8a65e25d23df26f49940258af57933727261e28cb0",
+    "Stock Status": "8137db7dc4a2b5ea75282c602447accc09849b1fd867cb0b3ce47f60e9060b0d",
+    "Stock Status Color": "afef85c5dcd49b7f21d9ba81325d7bdb3e1745f384ad24fe5bcb2aaff3cb5719"
+  },
+  "partitions": {
+    "Calendar.tmdl": "bac2dca797d132a56ad351ff1b43e55900026c686ed5aa61f063b06c9b82e801",
+    "Clients.tmdl": "476538af7470bf6500e0bfa81fb16d8a43be2a4add32aea76ecefe87cc8a3f77",
+    "SalesLines.tmdl": "657bf7a8fb756816310c0c1177c60b11ba7d1bb278a146f16c402564419b5e6c",
+    "Products.tmdl": "3c721b1ad40a7bee29d0bd7511d067b7050968bc5e2eadb7f28d15e2d60bac94"
+  },
+  "nativeMeasureBindings": {
+    "1a2b3c4d5e6f708192a3": [
+      [
+        "/visual/query/queryState/Data/projections/0/field/Measure",
+        "SalesLines",
+        "Average Order Value Current Month"
+      ],
+      [
+        "/visual/objects/referenceLabel/0/properties/value/expr/Measure",
+        "SalesLines",
+        "Average Order Value MoM"
+      ],
+      [
+        "/visual/objects/referenceLabelValue/0/properties/valueFontColor/solid/color/expr/Measure",
+        "SalesLines",
+        "Average Order Value MoM Color"
+      ]
+    ],
+    "2b3c4d5e6f708192a3b4": [
+      [
+        "/visual/query/queryState/Data/projections/0/field/Measure",
+        "SalesLines",
+        "Active Clients Current Month"
+      ],
+      [
+        "/visual/objects/referenceLabel/0/properties/value/expr/Measure",
+        "SalesLines",
+        "Active Clients MoM"
+      ],
+      [
+        "/visual/objects/referenceLabelValue/0/properties/valueFontColor/solid/color/expr/Measure",
+        "SalesLines",
+        "Active Clients MoM Color"
+      ]
+    ],
+    "3d4e5f60718293a4b5c6": [
+      [
+        "/visual/query/queryState/Values/projections/1/field/Measure",
+        "SalesLines",
+        "Current Stock"
+      ],
+      [
+        "/visual/query/queryState/Values/projections/2/field/Measure",
+        "SalesLines",
+        "Target Stock"
+      ],
+      [
+        "/visual/query/queryState/Values/projections/3/field/Measure",
+        "SalesLines",
+        "Reorder Qty"
+      ],
+      [
+        "/visual/query/queryState/Values/projections/4/field/Measure",
+        "SalesLines",
+        "Stock Status"
+      ],
+      [
+        "/visual/query/sortDefinition/sort/0/field/Measure",
+        "SalesLines",
+        "Reorder Qty"
+      ],
+      [
+        "/visual/objects/values/1/properties/fontColor/solid/color/expr/Measure",
+        "SalesLines",
+        "Stock Status Color"
+      ]
+    ],
+    "83cd64ffab2c5082c3d4": [
+      [
+        "/visual/query/queryState/Data/projections/0/field/Measure",
+        "SalesLines",
+        "Net Revenue Current Month"
+      ],
+      [
+        "/visual/objects/referenceLabel/0/properties/value/expr/Measure",
+        "SalesLines",
+        "Net Revenue MoM"
+      ],
+      [
+        "/visual/objects/referenceLabelValue/0/properties/valueFontColor/solid/color/expr/Measure",
+        "SalesLines",
+        "Net Revenue MoM Color"
+      ],
+      [
+        "/visual/visualContainerObjects/title/0/properties/text/expr/Measure",
+        "SalesLines",
+        "Net Revenue Card Title"
+      ]
+    ],
+    "94de7500bc3d6193d4e5": [
+      [
+        "/visual/query/queryState/Data/projections/0/field/Measure",
+        "SalesLines",
+        "Units Sold Current Month"
+      ],
+      [
+        "/visual/objects/referenceLabel/0/properties/value/expr/Measure",
+        "SalesLines",
+        "Units Sold MoM"
+      ],
+      [
+        "/visual/objects/referenceLabelValue/0/properties/valueFontColor/solid/color/expr/Measure",
+        "SalesLines",
+        "Units Sold MoM Color"
+      ]
+    ],
+    "a5ef8611cd4e72a4e5f6": [
+      [
+        "/visual/query/queryState/Data/projections/0/field/Measure",
+        "SalesLines",
+        "Weighted Discount Rate Current Month"
+      ],
+      [
+        "/visual/objects/referenceLabel/0/properties/value/expr/Measure",
+        "SalesLines",
+        "Weighted Discount Rate MoM"
+      ],
+      [
+        "/visual/objects/referenceLabelValue/0/properties/valueFontColor/solid/color/expr/Measure",
+        "SalesLines",
+        "Weighted Discount Rate MoM Color"
+      ]
+    ],
+    "b6f09722de5f83b5f607": [
+      [
+        "/visual/query/queryState/Data/projections/0/field/Measure",
+        "SalesLines",
+        "Orders Current Month"
+      ],
+      [
+        "/visual/objects/referenceLabel/0/properties/value/expr/Measure",
+        "SalesLines",
+        "Orders MoM"
+      ],
+      [
+        "/visual/objects/referenceLabelValue/0/properties/valueFontColor/solid/color/expr/Measure",
+        "SalesLines",
+        "Orders MoM Color"
+      ]
+    ],
+    "c701a833ef6084c60718": [
+      [
+        "/visual/query/queryState/Y/projections/0/field/Measure",
+        "SalesLines",
+        "Net Revenue"
+      ],
+      [
+        "/visual/query/sortDefinition/sort/0/field/Measure",
+        "SalesLines",
+        "Net Revenue"
+      ]
+    ],
+    "d812b944f07195d71829": [
+      [
+        "/visual/query/queryState/Y/projections/0/field/Measure",
+        "SalesLines",
+        "Net Revenue"
+      ],
+      [
+        "/visual/query/sortDefinition/sort/0/field/Measure",
+        "SalesLines",
+        "Net Revenue"
+      ]
+    ],
+    "e923ca55a182a6e8293a": [
+      [
+        "/visual/query/queryState/Values/projections/2/field/Measure",
+        "SalesLines",
+        "Net Revenue"
+      ],
+      [
+        "/visual/query/queryState/Values/projections/3/field/Measure",
+        "SalesLines",
+        "Units Sold"
+      ],
+      [
+        "/visual/query/queryState/Values/projections/4/field/Measure",
+        "SalesLines",
+        "Weighted Discount Rate"
+      ],
+      [
+        "/visual/query/sortDefinition/sort/0/field/Measure",
+        "SalesLines",
+        "Net Revenue"
+      ]
+    ]
+  }
+}

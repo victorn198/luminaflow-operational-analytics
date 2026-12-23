@@ -28,3 +28,16 @@ tools/powerbi-workflow.cmd
 Thumbs.db
 .vscode/
 .idea/
+
+# This repo is a definition-only public sample, not an export or credentials store.
+*.abf
+*.pfx
+*.p12
+*.pem
+*.key
+data/raw/
+
+# Do not publish captured Desktop exports or interpreter cache.
+__pycache__/
+*.pyc
+verification/private/

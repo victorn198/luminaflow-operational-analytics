@@ -1,102 +1,30 @@
-<p align="center">
-  <img src="assets/luminaflow-logo.svg" width="190" alt="LuminaFlow">
-</p>
+# LuminaFlow Operational Analytics
 
-<h1 align="center">LuminaFlow Operational Analytics</h1>
+[English](README.md) · [Projeto Power BI](power_bi/LuminaFlow.pbip) · [Como calculamos os indicadores](docs/como-calculamos.md) · [Dicionário de métricas](docs/metrics.md) · [Validação no Desktop](docs/desktop-acceptance.md)
 
-<p align="center">
-  Produto de decisão em Power BI para desempenho comercial e reposição de estoque.
-</p>
+**Quais produtos merecem atenção na próxima revisão de estoque?** Na amostra da DummyJSON, a Sportbike Motorcycle teve 20 unidades vendidas e estoque zero. Com a margem ilustrativa de 25%, faltam **25 unidades para a meta**. Isso coloca a moto na fila de revisão, mas não autoriza uma compra de 25 unidades: a fonte não informa estoque por depósito, prazo de entrega ou custo.
 
-<p align="center">
-  <a href="README.md">English</a>
-  · <a href="power_bi/LuminaFlow.pbip"><strong>Abrir fonte PBIP</strong></a>
-  · <a href="docs/metrics.md">Dicionário de métricas</a>
-  · <a href="docs/decisions-and-limitations.md">Decisões e limitações</a>
-</p>
+## Duas decisões, dois recortes
 
-![Visão operacional LuminaFlow](assets/screenshots/operational-overview.png)
+| Pergunta | Resultado na amostra conferida | Como interpretar |
+|---|---|---|
+| O que mudou nas vendas? | A receita líquida foi de **294.677,98** em dezembro, contra **188.532,12** em novembro. O desconto ponderado passou de **10,81% para 13,34%**, uma alta de **2,53 pontos percentuais**. | Os meses são simulados e a moeda não é informada. Compare a mesma categoria ou estado do cliente nos mesmos dois meses; o mix de vendas também afeta a taxa. |
+| Quanto falta para as metas de estoque? | **435 unidades distribuídas entre 40 produtos.** O catálogo tinha 9.779 unidades; cinco dos 194 produtos não tinham demanda observada e ficaram sem meta. | Filtre o catálogo por categoria ou marca. O estado do cliente não indica onde o estoque está. Sobra de um produto não cobre falta de outro. |
 
-## O desafio de negócio
+A amostra tem 208 carrinhos fictícios e 800 linhas de venda. Um produto pode aparecer mais de uma vez no mesmo carrinho: contar apenas pares distintos de carrinho/produto eliminaria 12 linhas. A [leitura da fonte e das premissas](docs/decisions-and-limitations.md) separa as contas conferidas das medidas DAX e das verificações que exigem Power BI Desktop.
 
-Gestores comerciais e operacionais precisam conectar desempenho de receita aos produtos que exigem reposição. Um dashboard descritivo não basta: o relatório deve mostrar exceções, quantificar a lacuna e orientar a compra.
+![Captura histórica da página Operational Overview no Power BI Desktop](assets/screenshots/operational-overview.png)
 
-A LuminaFlow segue o fluxo:
+*Imagem da versão anterior. Os rótulos e valores da captura não validam a revisão atual.*
 
-`Situação -> Exceção -> Causa -> Detalhe -> Ação`
+## Como abrir
 
-- **Situação:** receita líquida, pedidos, unidades, clientes, ticket e desconto ponderado.
-- **Exceção:** produtos sem estoque ou abaixo de uma meta transparente.
-- **Causa:** concentração por categoria, estado do cliente e produto.
-- **Detalhe:** rankings comerciais e tabela de estoque.
-- **Ação:** quantidade de reposição calculada por produto.
+1. Clone o repositório e abra [LuminaFlow.pbip](power_bi/LuminaFlow.pbip) no Power BI Desktop com suporte a PBIP/PBIR.
+2. Atualize a fonte pública DummyJSON com acesso anônimo. A API pode mudar; os resultados de uma atualização futura não precisam ser idênticos aos desta amostra.
+3. Em **Operational Overview**, escolha uma categoria e depois um estado. Compare os indicadores comerciais com a tabela de estoque e use o botão de limpar os quatro filtros. Para conferir as medidas, execute as [consultas DAX somente de leitura](scripts/desktop_acceptance.dax) no Desktop.
 
-## O que o snapshot aprovado mostra
+O Power Query importa produtos, clientes e linhas de carrinho. Calendário, clientes e produtos filtram as vendas em um modelo estrela. O produto é o projeto Power BI versionado em PBIP, PBIR e TMDL; não depende de um site ou de um PBIX. Veja [o modelo](docs/data-model.md), [o mapa do repositório](CONTEXT.md), [os testes](.github/workflows/quality.yml) e [as regras de segurança](SECURITY.md).
 
-| Sinal | Implicação para a decisão |
-|---|---|
-| Receita líquida do último período simulado em **$ 295 mil**, alta de **56,3%** | O crescimento é forte, mas o mix precisa ser analisado antes de tratá-lo como melhora generalizada |
-| Desconto ponderado aumentou **23,4%** | O crescimento deve ser avaliado junto com a pressão de desconto |
-| Veículos lideram a receita histórica por categoria | A concentração aumenta a dependência de um grupo restrito |
-| Três produtos visíveis estão sem estoque e vários abaixo da meta | A reposição deve começar pela lacuna calculada, não por um rótulo subjetivo |
+Código e materiais autorais: [MIT](LICENSE). Os dados fictícios de terceiros seguem os termos da fonte.
 
-Os valores são resultados DAX do snapshot aprovado, não textos fixos no layout. Uma atualização da API sintética pode alterá-los.
-
-## Política de decisão de estoque
-
-A API fornece estoque atual, mas não possui previsão, lead time, nível de serviço ou meta oficial. O case usa uma heurística de demonstração declarada:
-
-```text
-Target Stock = max(10, arredondar para cima(Units Sold * 1,25))
-Reorder Qty  = max(0, Target Stock - Current Stock)
-```
-
-- **Out of Stock:** estoque atual igual a zero.
-- **Low Stock:** estoque atual abaixo da meta.
-- **Healthy:** estoque atual igual ou superior à meta.
-
-A heurística é identificada como lógica de portfólio e nunca como política fornecida pela fonte.
-
-## Modelo de dados
-
-```mermaid
-erDiagram
-    CALENDAR ||--o{ SALES_LINES : filtra
-    CLIENTS ||--o{ SALES_LINES : compra
-    PRODUCTS ||--o{ SALES_LINES : contem
-```
-
-`DummyJSON products + users + carts -> Power Query -> modelo estrela -> medidas DAX -> relatório PBIR`
-
-Consulte o [modelo completo](docs/data-model.md) e o [dicionário de métricas](docs/metrics.md).
-
-## Evidências de engenharia
-
-- PBIP, PBIR e TMDL são a fonte canônica versionável; PBIX não é usado para autoria.
-- Power Query consome e trata três endpoints sintéticos públicos.
-- Relacionamentos unidirecionais ligam dimensões à fato de linhas de venda.
-- KPIs e comparações visíveis usam medidas DAX explícitas.
-- Receita bruta, desconto e receita líquida são reconciliados.
-- O bookmark de reset afeta slicers sem destruir a ordenação dos visuais.
-- Atributos pessoais sintéticos permanecem ocultos para consumidores.
-- Validação automática verifica JSON, referências PBIP, TMDL e caches proibidos.
-
-## Abrir localmente
-
-1. Instale o Power BI Desktop com suporte a PBIP/PBIR.
-2. Clone este repositório.
-3. Abra [`power_bi/LuminaFlow.pbip`](power_bi/LuminaFlow.pbip).
-4. Autorize `https://dummyjson.com` e atualize o modelo.
-5. Abra **Operational Overview** e teste filtros e reset.
-
-## Limitações
-
-- DummyJSON contém dados sintéticos, não transações empresariais.
-- Datas operacionais são simulações determinísticas porque os carrinhos não possuem data.
-- A moeda permanece `$`; a fonte não declara BRL.
-- Margem, custo de compra, lead time, devoluções, nível de serviço e previsão não estão disponíveis.
-- A meta de estoque é uma heurística documentada, não política de produção.
-
-## Licença
-
-O código e os materiais autorais usam licença MIT. Os dados da API permanecem sujeitos aos termos da fonte.
+[Como conferir os números e o que ainda não foi executado no Desktop](verification/README.md).

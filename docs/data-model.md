@@ -28,6 +28,7 @@ erDiagram
     }
     SALES_LINES {
         int CartId
+        int CartLineNumber
         int ProductId FK
         int ClientId FK
         date OrderDate FK
@@ -37,9 +38,9 @@ erDiagram
     }
 ```
 
-- `SalesLines` is the fact table at product-line-in-cart grain.
+- `SalesLines` contains one product-line occurrence per cart. Within a snapshot, `(CartId, CartLineNumber)` identifies a line; `(CartId, ProductId)` is not unique.
 - `Products`, `Clients`, and `Calendar` filter the fact table through one-to-many, single-direction relationships.
-- Technical keys and synthetic personal fields are hidden from report consumers.
+- Technical keys are hidden. Client attributes other than ID, state and department are not imported. See the [source contract](source-contract.md) for response projections, checks and known upstream limitations.
 
 ## Date caveat
 
