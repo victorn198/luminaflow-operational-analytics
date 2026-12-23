@@ -1,6 +1,6 @@
 # LuminaFlow Operational Analytics
 
-[English](README.md) · [Projeto Power BI](power_bi/LuminaFlow.pbip) · [Dicionário de métricas](docs/metrics.md) · [Validação no Desktop](docs/desktop-acceptance.md)
+[English](README.md) · [Projeto Power BI](power_bi/LuminaFlow.pbip) · [Como calculamos os indicadores](docs/como-calculamos.md) · [Dicionário de métricas](docs/metrics.md) · [Validação no Desktop](docs/desktop-acceptance.md)
 
 **Quais produtos merecem atenção na próxima revisão de estoque?** Na amostra da DummyJSON, a Sportbike Motorcycle teve 20 unidades vendidas e estoque zero. Com a margem ilustrativa de 25%, faltam **25 unidades para a meta**. Isso coloca a moto na fila de revisão, mas não autoriza uma compra de 25 unidades: a fonte não informa estoque por depósito, prazo de entrega ou custo.
 

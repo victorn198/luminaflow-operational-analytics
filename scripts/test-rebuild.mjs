@@ -22,6 +22,7 @@ test('builder reproduces the saved report in an isolated copy', (t) => {
   mkdirSync(path.join(dir,'scripts'));
   cpSync(path.join(root,report),path.join(dir,report),{recursive:true});
   cpSync(path.join(root,'scripts/build_luminaflow_powerbi.mjs'),path.join(dir,'scripts/build_luminaflow_powerbi.mjs'));
+  cpSync(path.join(root,'scripts/stakeholder-guide.mjs'),path.join(dir,'scripts/stakeholder-guide.mjs'));
   const original=digests(path.join(root,report));
   const run=spawnSync(process.execPath,['scripts/build_luminaflow_powerbi.mjs'],{cwd:dir,encoding:'utf8'});
   assert.equal(run.status,0,run.error?.message ?? (run.stderr+run.stdout));

@@ -20,6 +20,8 @@ All money values are expressed in **unspecified monetary units**, not dollars or
 
 **Inventory.** Stock is a catalog snapshot, not stock in the customer’s state. Demand here is the selected SKU’s units over **all** observed sales, ignoring calendar, state and department; category/brand still select SKUs. The heuristic is neither a forecast nor a purchase order. It does not model delivery lead time, supplier minimum quantities, allocations, costs or service levels.
 
+The native **Regras de vendas** and **Regras de estoque** tabs and the [stakeholder guide](como-calculamos.md) explain these rules without DAX, including a map of all 39 measures.
+
 ## Checking the numbers
 
 The [independent JavaScript reconciliation](../scripts/reconcile-model.mjs) accepts the saved responses from the official [carts projection](https://dummyjson.com/carts?limit=0&select=id,userId,products) and [product projection](https://dummyjson.com/products?limit=0&select=id,title,category,brand,stock), and prints only aggregate results and the input fingerprints:

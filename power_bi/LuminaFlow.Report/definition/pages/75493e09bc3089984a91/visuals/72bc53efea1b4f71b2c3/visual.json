@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Sales cards: latest simulated month vs. prior month. Rankings: all simulated dates.",
+                    "value": "Sales cards: latest vs. prior month. Rankings: all dates. See tabs: Regras de vendas / Regras de estoque.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11px",

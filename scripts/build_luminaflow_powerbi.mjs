@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { buildGuide } from "./stakeholder-guide.mjs";
 import path from "node:path";
 
 const root = path.resolve(import.meta.dirname, "..");
@@ -401,7 +402,7 @@ function updateHeader() {
     colorHex: "#103A73", fontFamily: "Segoe UI Semibold", z: 110,
   });
   setTextbox(ids.subtitle, {
-    text: "Sales cards: latest simulated month vs. prior month. Rankings: all simulated dates.",
+    text: "Sales cards: latest vs. prior month. Rankings: all dates. See tabs: Regras de vendas / Regras de estoque.",
     x: 232, y: 54, width: 760, height: 22, fontSize: 11,
     colorHex: "#526579", z: 111,
   });
@@ -476,5 +477,6 @@ fs.rmSync(path.join(visualsRoot, ids.obsoleteTable), { recursive: true, force: t
 for (const id of obsoleteTextboxes) fs.rmSync(path.join(visualsRoot, id), { recursive: true, force: true });
 
 updateBookmarks();
+buildGuide(reportRoot);
 
 console.log("LuminaFlow Power BI report rebuilt from the approved specification.");

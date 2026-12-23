@@ -4,6 +4,7 @@ The report file, not a screenshot, is the interactive deliverable. The available
 
 | Question | Expected behavior |
 |---|---|
+| Where can a stakeholder inspect the calculations? | Select the visible Regras de vendas and Regras de estoque page tabs. Read every card and verify wrapping, contrast, keyboard order, and return to Operational Overview. The guide must not require opening the model. |
 | Which calendar month am I looking at? | The Net Revenue title names the latest simulated month. All six cards share that month. Selecting a state or category with no orders that month must not silently switch to an older one. A missing average or rate is not zero. |
 | What does the discount change mean? | The callout is a percentage of gross sales; its comparison is in **percentage points**. For example, moving from 10% to 12% is +2 pp, not +20%. The other five comparisons are relative percentages. The source does not specify a currency. |
 | Why do the bars and cards differ? | The cards compare months. The bars rank the top 10 categories or 8 client states by net revenue across all dates, and the product table ranks the top 10 products on that same basis. Slicers still apply. Inspect a ranking in focus mode or via its options menu rather than estimating a value from bar length. |

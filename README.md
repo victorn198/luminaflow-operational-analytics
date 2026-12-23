@@ -1,6 +1,6 @@
 # LuminaFlow Operational Analytics
 
-[Português](README.pt-BR.md) · [Power BI project](power_bi/LuminaFlow.pbip) · [Metric definitions](docs/metrics.md) · [Verify in Desktop](docs/desktop-acceptance.md)
+[Português](README.pt-BR.md) · [Power BI project](power_bi/LuminaFlow.pbip) · [Stakeholder guide: calculation rules and worked examples (PT-BR)](docs/como-calculamos.md) · [Metric definitions](docs/metrics.md) · [Verify in Desktop](docs/desktop-acceptance.md)
 
 **Which products need attention before the next replenishment review?** In the reviewed DummyJSON sample, Sportbike Motorcycle had 20 units sold and zero in stock. Applying the report’s illustrative 25% buffer produces a **25-unit shortfall**. That is a reason to review the SKU, not an instruction to buy 25 units. The source has no warehouse-level inventory, lead-time or cost data.
 
