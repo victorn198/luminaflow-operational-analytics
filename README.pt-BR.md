@@ -4,6 +4,8 @@
 
 **Quais produtos merecem atenção na próxima revisão de estoque?** Na amostra da DummyJSON, a Sportbike Motorcycle teve 20 unidades vendidas e estoque zero. Com a margem ilustrativa de 25%, faltam **25 unidades para a meta**. Isso coloca a moto na fila de revisão, mas não autoriza uma compra de 25 unidades: a fonte não informa estoque por depósito, prazo de entrega ou custo.
 
+**[Caso em 90 segundos com resultados reproduzíveis (sem login)](docs/case-study.md)** · Veja por que o saldo agregado positivo na categoria motorcycle oculta faltas de três SKUs. Evidência estática de fonte, não uma renderização atual do Desktop.
+
 ## Duas decisões, dois recortes
 
 | Pergunta | Resultado na amostra conferida | Como interpretar |

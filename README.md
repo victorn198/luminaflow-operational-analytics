@@ -4,6 +4,8 @@
 
 **Which products need attention before the next replenishment review?** In the reviewed DummyJSON sample, Sportbike Motorcycle had 20 units sold and zero in stock. Applying the report’s illustrative 25% buffer produces a **25-unit shortfall**. That is a reason to review the SKU, not an instruction to buy 25 units. The source has no warehouse-level inventory, lead-time or cost data.
 
+**[90-second case study and reproducible results (no sign-in)](docs/case-study.md)** · See the motorcycle category example where a positive aggregate stock balance hides three SKU shortages. This is static source evidence, not current Desktop rendering.
+
 ## Read the two decisions separately
 
 | Question | Result from the reviewed source | How to use it |
